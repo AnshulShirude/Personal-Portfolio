@@ -27,7 +27,7 @@ const social = [
   {
     name: "Resume",
     icon: "document",
-    link: "https://drive.google.com/file/d/1FJISLCGsLSxl6kUpaGq0iyB5V1g5Ia9V/view?usp=sharing",
+    link: "https://drive.google.com/file/d/1ZN2T6U3uT6A6QfklmLsqPThhhPj93u5y/view?usp=sharing",
   },
   {
     name: "GitHub",
