@@ -93,6 +93,22 @@ const about = {
     title: "Work Experience",
     experiences: [
       {
+        company: "Dell Technologies",
+        timeframe: "July 2025 - Present",
+        role: "Full-Stack Networking Engineer",
+        technologies: "Python, TypeScript, Kubernetes, Ansible",
+        achievements: [
+          <>
+            Integrated IPv6 networking and automated validation across 50+ infrastructure blueprints on Dell AI Sonic switches,
+            tested in kubernetes, improving configuration accuracy and reducing deployment errors by 20%.
+          </>,
+          <>
+            Led python development of an Ansible playbook deployment with customers to support enhanced blueprint configs.
+          </>,
+        ],
+        images: [],
+      },
+      {
         company: "Moody's Analytics",
         timeframe: "Aug-Dec 2024",
         role: "Full-Stack Software Developer Co-op",
@@ -151,17 +167,17 @@ const about = {
     skills: [
       {
         title: "Languages",
-        description: <>Java, Python, SQL, JavScript, TypeScript, HTML, CSS, R, C#, .Net</>,
+        description: <>Java, Python, SQL, JavScript, TypeScript, MongoDB, Bash, HTML, CSS, R, C#, .Net</>,
         images: [],
       },
       {
         title: "Frameworks",
-        description: <>React, Express, NextJS, Django, Pandas, NumPy, TensorFlow, Flask</>,
+        description: <>React, Express, NextJS, Terraform, Django, Pandas, NumPy, TensorFlow, Flask</>,
         images: [],
       },
       {
         title: "Tools",
-        description: <>Git, Docker, MySQL, AWS, Linux, Postman, Firebase, JUnit, PostgreSQL, Google Cloud</>,
+        description: <>Git, Kubernetes, Docker, MySQL, AWS, Linux, GCP, Postman, Redis, Firebase, JUnit, PostgreSQL</>,
         images: [],
       },
     ],
