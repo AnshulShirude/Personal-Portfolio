@@ -106,7 +106,7 @@ export default function Home() {
       <RevealFx translateY="16" delay={0.6}>
         <Column fillWidth gap="m">
           <Text variant="heading-strong-l" paddingX="l" marginBottom="0">
-            Currently, I'm working on AI research with Dr. Turner
+            Currently, I&apos;m working on AI research with Dr. Turner
           </Text>
           <Projects range={[1, 1]} showHeader={false} />
         </Column>

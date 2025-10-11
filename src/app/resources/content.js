@@ -12,7 +12,7 @@ const person = {
 
 const newsletter = {
   display: false,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
+  title: <>Subscribe to {person.firstName}&apos;s Newsletter</>,
   description: (
     <>
       I occasionally write about design, technology, and share thoughts on the intersection of
@@ -55,9 +55,9 @@ const home = {
   headline: <>Hello 👋</>,
   subline: (
     <>
-      I'm Anshul, a hardworking, innovative, and results-driven software engineer consistently driving towards the successful launch of new products. I enjoy playing and watching sports, traveling, weightlifting, investing, and so much more.
+      I&apos;m Anshul, a hardworking, innovative, and results-driven software engineer consistently driving towards the successful launch of new products. I enjoy playing and watching sports, traveling, weightlifting, investing, and so much more.
     </>
-    
+
   ),
 };
 
@@ -82,7 +82,7 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        I'm a software engineer with a passion for transforming complex challenges
+        I&apos;m a software engineer with a passion for transforming complex challenges
         into simple, elegant design solutions. My interests lie in data visualization,
         machine learning, artificial intelligence, and full stack development.
       </>
