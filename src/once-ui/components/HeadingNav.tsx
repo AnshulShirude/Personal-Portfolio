@@ -198,7 +198,7 @@ const HeadingNav = forwardRef<HTMLDivElement, props>(({ className, style, ...res
           const isActive = heading.id === activeHeadingId;
 
           return (
-            <Flex key={heading.id} fillWidth height="32" paddingX="4">
+            <Flex key={`${heading.id}-${index}`} fillWidth height="32" paddingX="4">
               <SmartLink
                 fillWidth
                 href={"#" + heading.id}

@@ -180,7 +180,7 @@ export default function About() {
                           variant="secondary"
                         />
                       </React.Fragment>
-                    )
+                    ),
                 )}
               </Flex>
             )}
@@ -243,7 +243,7 @@ export default function About() {
                           >
                             {achievement}
                           </Text>
-                        )
+                        ),
                       )}
                     </Column>
                   </Column>
@@ -279,7 +279,7 @@ export default function About() {
                 >
                   Veea Inc
                 </a>{" "}
-                as a software developer intern.
+                as a software developer co-op/intern.
               </Text>
             </>
           )}
@@ -301,27 +301,42 @@ export default function About() {
                     fillWidth
                     gap="4"
                   >
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
+                    <Flex fillWidth horizontal="space-between" vertical="end">
+                      <Text id={institution.name} variant="heading-strong-l">
+                        {institution.name}
+                      </Text>
+                      {"timeframe" in institution && institution.timeframe && (
+                        <Text
+                          variant="heading-default-xs"
+                          onBackground="neutral-weak"
+                        >
+                          {institution.timeframe}
+                        </Text>
+                      )}
+                    </Flex>
                     <Text
                       variant="heading-default-xs"
                       onBackground="neutral-weak"
                     >
                       {institution.description}
                     </Text>
-                    <Text
-                      variant="heading-default-xs"
-                      onBackground="neutral-weak"
-                    >
-                      GPA: {institution.gpa}
-                    </Text>
-                    <Text
-                      variant="heading-default-xs"
-                      onBackground="neutral-weak"
-                    >
-                      Achievements: {institution.achievements}
-                    </Text>
+                    {"gpa" in institution && institution.gpa && (
+                      <Text
+                        variant="heading-default-xs"
+                        onBackground="neutral-weak"
+                      >
+                        GPA: {institution.gpa}
+                      </Text>
+                    )}
+                    {"achievements" in institution &&
+                      institution.achievements && (
+                        <Text
+                          variant="heading-default-xs"
+                          onBackground="neutral-weak"
+                        >
+                          Achievements: {institution.achievements}
+                        </Text>
+                      )}
                   </Column>
                 ))}
               </Column>

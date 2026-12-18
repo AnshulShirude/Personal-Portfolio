@@ -27,7 +27,7 @@ const social = [
   {
     name: "Resume",
     icon: "document",
-    link: "https://drive.google.com/file/d/1ZN2T6U3uT6A6QfklmLsqPThhhPj93u5y/view?usp=sharing",
+    link: "https://drive.google.com/file/d/1Pv1h8Zs_ia37WY2KRLjwjufyp0DDD4kv/view?usp=sharing",
   },
   {
     name: "GitHub",
@@ -55,9 +55,10 @@ const home = {
   headline: <>Hello 👋</>,
   subline: (
     <>
-      I&apos;m Anshul, a hardworking, innovative, and results-driven software engineer consistently driving towards the successful launch of new products. I enjoy playing and watching sports, traveling, weightlifting, investing, and so much more.
+      I&apos;m Anshul, a Software Engineer II at Dell Technologies building large-scale asset
+      crawlers and applied AI diagnostic systems across 350k+ customer assets. I&apos;m pursuing an M.S. 
+      in AI at Georgia Tech and building an AI based credit card router to pick the optimal credit card for the merchant.
     </>
-
   ),
 };
 
@@ -82,9 +83,10 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        I&apos;m a software engineer with a passion for transforming complex challenges
-        into simple, elegant design solutions. My interests lie in data visualization,
-        machine learning, artificial intelligence, and full stack development.
+        I&apos;m a Software Engineer II at Dell Technologies working at the intersection of
+        full-stack infrastructure and applied AI. I&apos;m passionate about building reliable
+        large-scale systems, AI agents, and practical software products—and I&apos;m currently
+        pursuing my M.S. in Artificial Intelligence at Georgia Tech.
       </>
     ),
   },
@@ -94,55 +96,80 @@ const about = {
     experiences: [
       {
         company: "Dell Technologies",
-        timeframe: "July 2025 - Present",
-        role: "Full-Stack Networking Engineer",
-        technologies: "Python, TypeScript, Kubernetes, Ansible",
+        timeframe: "Aug 2026 - Present",
+        role: "Software Engineer II",
+        technologies: "Python, Java, Docker, Jenkins",
         achievements: [
           <>
-            Integrated IPv6 networking and automated validation across 50+ infrastructure blueprints on Dell AI Sonic switches,
-            tested in kubernetes, improving configuration accuracy and reducing deployment errors by 20%.
+            Engineered an internal AI agent diagnostic toolkit to investigate crawl failures
+            across <strong>350k+</strong> Dell assets, correlating production logs with ServiceNow
+            incident data to automate root-cause analysis across the engineering team.
           </>,
           <>
-            Led python development of an Ansible playbook deployment with customers to support enhanced blueprint configs.
-          </>,
-        ],
-        images: [],
-      },
-      {
-        company: "Moody's Analytics",
-        timeframe: "Aug-Dec 2024",
-        role: "Full-Stack Software Developer Co-op",
-        technologies: "React, Python, Docker, Jinja",
-        achievements: [
-          <>
-            Programmed a real-time email template preview editor supporting data model translations in React, Jinja, & Python.
+            Developed secure credential-injection middleware that isolates sensitive secrets from
+            LLM context windows, enabling automated infrastructure updates while maintaining
+            credential security.
           </>,
           <>
-            Saved ~30 minutes per email for implementation engineers to configure the appropriate email per client.
-          </>,
-          <>
-            Migrated a new UI to enhance React application efficiency by 45% using Handsontable for Citi Bank clients.
+            Architected an automated deployment pipeline using SHA-256-verified, cached
+            Artifactory bundles, replacing manual Puppet synchronization and ensuring 100%
+            consistency between crawler deployments and remote scripts.
           </>,
         ],
         images: [],
       },
       {
         company: "Dell Technologies",
-        timeframe: "May-Aug 2024",
-        role: "Software Developer Intern",
-        technologies: "Python, Java, MongoDB",
+        timeframe: "Jul 2025 - Aug 2026",
+        role: "Full Stack Networking Engineer",
+        technologies: "Python, TypeScript, Kubernetes, Ansible",
         achievements: [
           <>
-            Created visualizations to investigate web crawler services in Python with Matplotlib to
-            handle crawl failures in virtual machines.
+            Designed a Go and Kubernetes telemetry pipeline streaming SONiC switch metrics to
+            Dell CloudIQ, featuring automated agent registration, dynamic key management, and
+            Prometheus autoscaling.
           </>,
           <>
-            Developed a REST API full-stack service connecting policies & failures integrated with
-            Jira & ServiceNow in Java.
+            Automated validation and DHCP relay integration across <strong>50+</strong>{" "}
+            infrastructure blueprints on Dell AI SONiC switches in Kubernetes, improving
+            configuration accuracy and reducing errors by <strong>20%</strong>.
           </>,
           <>
-            Resolved <strong>300k</strong> virtual machine failures (22% of crawls) by processing big data in Mongo
-            Query Language.
+            Led Python development of customer-facing Ansible playbooks to streamline enterprise
+            blueprint deployments.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Moody's Analytics / Numerated",
+        timeframe: "Aug - Dec 2024",
+        role: "Full-Stack Software Developer Co-op",
+        technologies: "React, TypeScript, Python, Jinja",
+        achievements: [
+          <>
+            Built a real-time email template preview editor using React, Jinja, and Python,
+            enabling dynamic data model translations and saving approximately <strong>30 minutes</strong>{" "}
+            per email configuration across <strong>200+</strong> enterprise clients.
+          </>,
+          <>
+            Boosted React UI rendering efficiency by <strong>48%</strong> for Citi Bank clients by
+            integrating Handsontable, reducing latency from 2.3s to 1.2s for{" "}
+            <strong>10,000+</strong> daily active users.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Dell Technologies",
+        timeframe: "May - Aug 2024",
+        role: "Software Developer Intern",
+        technologies: "Python, Java, MongoDB, Jira, ServiceNow",
+        achievements: [
+          <>
+            Resolved <strong>300k+</strong> virtual machine failures (22% of crawls) by building
+            MongoDB aggregation pipelines integrated into a REST API service linking policies and
+            failure records across Jira and ServiceNow.
           </>,
         ],
         images: [],
@@ -154,10 +181,17 @@ const about = {
     title: "Education",
     institutions: [
       {
+        name: "Georgia Institute of Technology",
+        timeframe: "Sep 2026 - Present",
+        gpa: "4.0/4.0",
+        description: <>Master of Science in Artificial Intelligence</>,
+      },
+      {
         name: "Northeastern University",
-        description: <>B.S. in Computer Science</>,
+        timeframe: "Sep 2021 - May 2025",
+        description: <>Bachelor of Science in Computer Science</>,
         gpa: "3.8/4.0",
-        achievements: "Magna Cum Laude, Dean's List, Honors"
+        achievements: "Summa Cum Laude, Dean's List, Honors",
       },
     ],
   },
@@ -167,17 +201,27 @@ const about = {
     skills: [
       {
         title: "Languages",
-        description: <>Java, Python, SQL, JavScript, TypeScript, MongoDB, Bash, HTML, CSS, R, C#, .Net</>,
+        description: <>Python, Java, JavaScript, TypeScript, Go, SQL, Bash</>,
+        images: [],
+      },
+      {
+        title: "AI/ML",
+        description: <>RAG, LangChain, AI Agents, NumPy, Pandas, PyTorch</>,
         images: [],
       },
       {
         title: "Frameworks",
-        description: <>React, Express, NextJS, Terraform, Django, Pandas, NumPy, TensorFlow, Flask</>,
+        description: <>React, Next.js, Express, Node.js, FastAPI, Django, Flask, Jinja</>,
         images: [],
       },
       {
         title: "Tools",
-        description: <>Git, Kubernetes, Docker, MySQL, AWS, Linux, GCP, Postman, Redis, Firebase, JUnit, PostgreSQL</>,
+        description: <>Git, Kubernetes, Jenkins, Docker, AWS, Linux, Prometheus</>,
+        images: [],
+      },
+      {
+        title: "Databases",
+        description: <>PostgreSQL, MySQL, MongoDB, Redis, pgvector</>,
         images: [],
       },
     ],

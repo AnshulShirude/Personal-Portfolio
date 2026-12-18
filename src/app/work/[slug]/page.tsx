@@ -113,7 +113,7 @@ export default async function Project({
         />
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
-        <Flex gap="12" marginBottom="24" vertical="center">
+        <Flex gap="12" marginBottom="16" vertical="center">
           {post.metadata.team && (
             <AvatarGroup reverse avatars={avatars} size="m" />
           )}
@@ -121,6 +121,25 @@ export default async function Project({
             {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
           </Text>
         </Flex>
+        {post.metadata.links && post.metadata.links.length > 0 && (
+          <Flex wrap gap="8" marginBottom="24">
+            {post.metadata.links.map((item) => (
+              <Button
+                key={item.url}
+                data-border="rounded"
+                href={item.url}
+                variant="secondary"
+                size="s"
+                prefixIcon={
+                  item.url.includes("github.com") ? "github" : "openLink"
+                }
+                suffixIcon="arrowUpRightFromSquare"
+              >
+                {item.title}
+              </Button>
+            ))}
+          </Flex>
+        )}
         <CustomMDX source={post.content} />
       </Column>
       <ScrollToHash />

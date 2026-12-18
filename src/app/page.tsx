@@ -106,8 +106,8 @@ export default function Home() {
       <RevealFx translateY="16" delay={0.6}>
         <Column fillWidth gap="m">
           <Text variant="heading-strong-l" paddingX="l" marginBottom="0">
-            Currently, I&apos;m working at Dell Technologies and researching
-            helmets.
+            Currently, I&apos;m working at Dell Technologies and building
+            CardRouter AI.
           </Text>
           <Projects range={[1, 2]} showHeader={false} />
         </Column>

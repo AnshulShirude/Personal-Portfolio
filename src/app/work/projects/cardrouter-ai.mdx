@@ -1,0 +1,35 @@
+---
+title: "CardRouter AI"
+summary: "Full-stack AI recommendation engine that maps merchants to MCC categories and recommends the optimal credit card using LangChain, RAG over pgvector, and deterministic Python scoring"
+publishedAt: "2026-12-present"
+tag: "Artificial Intelligence"
+tech: ["Next.js", "FastAPI", "LangChain", "RAG", "PostgreSQL", "pgvector"]
+preview:
+  [
+    "Maps merchants via manual search and GPS location to MCC categories across rotating categories, spend caps, and point valuations",
+    "LangChain agent combining RAG over pgvector with deterministic Python scoring tools and Pydantic structured JSON outputs",
+  ]
+---
+
+## About
+
+CardRouter AI is a full-stack AI recommendation engine (Dec 2026 – Present) that maps merchants via manual search and GPS location to MCC categories and recommends the optimal credit card across rotating categories, spend caps, and point valuations.
+
+### Key Highlights
+
+- **Merchant-to-MCC Mapping & Card Optimization**
+  - Resolves merchants using both manual search and GPS location to determine accurate Merchant Category Codes (MCCs).
+  - Accounts for rotating bonus categories, quarterly/annual spend caps, and custom point valuations when ranking cards.
+
+- **Hybrid RAG + Deterministic Scoring Architecture**
+  - Engineered a LangChain agent combining RAG over unstructured credit card reward terms stored in `pgvector` with deterministic Python scoring tools.
+  - Enforces Pydantic structured JSON outputs to prevent LLM arithmetic hallucinations and ensure reliable, auditable recommendations.
+
+### Tech Stack
+
+- Next.js
+- FastAPI
+- LangChain
+- PostgreSQL
+- pgvector
+- Pydantic

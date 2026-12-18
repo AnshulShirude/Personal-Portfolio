@@ -1,8 +1,6 @@
 "use client";
 
 import {
-  AvatarGroup,
-  Carousel,
   Column,
   Flex,
   Heading,
@@ -10,8 +8,10 @@ import {
   Text,
   Row,
   SmartImage,
+  Tag,
 } from "@/once-ui/components";
 import { formatDate } from "@/app/utils/formatDate";
+import styles from "./ProjectCard.module.scss";
 
 interface ProjectCardProps {
   priority?: boolean;
@@ -23,6 +23,7 @@ interface ProjectCardProps {
   links?: Array<{ title: string; url: string }>;
   content: string;
   tag?: string;
+  tech?: string[];
   publishedAt: string;
 }
 
@@ -33,38 +34,46 @@ export function ProjectCard({
   title,
   description,
   previewPoints = [],
-  links = [],
-  content,
   tag,
+  tech = [],
   publishedAt,
 }: ProjectCardProps) {
   return (
-    <SmartLink href={href} className="no-underline">
-      <Column gap="m" padding="m" radius="l" border="neutral-alpha-medium">
-        {images?.[0] && (
-          <SmartImage
-            priority={priority}
-            aspectRatio="16 / 9"
-            radius="m"
-            alt={title}
-            src={images[0]}
-          />
-        )}
+    <SmartLink href={href} className={`no-underline ${styles.cardLink}`}>
+      <Column
+        className={styles.card}
+        fillHeight
+        gap="s"
+        padding="l"
+        radius="l"
+        border="neutral-alpha-medium"
+      >
         <Column gap="s">
-          <Row horizontal="space-between" vertical="center">
-            <Text variant="label-strong-m">{title}</Text>
-            {tag && (
-              <Text variant="label-default-s" onBackground="neutral-weak">
-                {tag}
-              </Text>
-            )}
+          {images?.[0] && (
+            <SmartImage
+              priority={priority}
+              aspectRatio="16 / 9"
+              radius="m"
+              alt={title}
+              src={images[0]}
+              marginBottom="xs"
+            />
+          )}
+          <Row horizontal="space-between" vertical="center" gap="s" wrap>
+            <Heading as="h3" variant="heading-strong-s">
+              {title}
+            </Heading>
+            {tag && <Tag size="s" variant="brand" label={tag} />}
           </Row>
+          <Text variant="label-default-xs" onBackground="neutral-weak">
+            {formatDate(publishedAt)}
+          </Text>
           <Text variant="body-default-s" onBackground="neutral-weak">
             {description}
           </Text>
           {previewPoints.length > 0 && (
-            <Column gap="xs" marginTop="s">
-              {previewPoints.map((point, index) => (
+            <Column gap="xs" marginTop="xs">
+              {previewPoints.slice(0, 2).map((point, index) => (
                 <Text
                   key={index}
                   variant="body-default-s"
@@ -75,25 +84,15 @@ export function ProjectCard({
               ))}
             </Column>
           )}
-          <Text variant="label-default-xs" onBackground="neutral-weak">
-            {formatDate(publishedAt)}
-          </Text>
-          {links.length > 0 && (
-            <Row gap="m" marginTop="s">
-              {links.map((link, index) => (
-                <SmartLink
-                  key={index}
-                  href={link.url}
-                  target="_blank"
-                  // variant="label-default-s"
-                  // onBackground="brand-weak"
-                >
-                  {link.title} →
-                </SmartLink>
-              ))}
-            </Row>
-          )}
         </Column>
+
+        {tech.length > 0 && (
+          <Flex wrap gap="xs">
+            {tech.map((item) => (
+              <Tag key={item} size="s" variant="neutral" label={item} />
+            ))}
+          </Flex>
+        )}
       </Column>
     </SmartLink>
   );

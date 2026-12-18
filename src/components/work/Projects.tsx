@@ -23,17 +23,17 @@ export function Projects({
   }
 
   const getDateValue = (dateStr: string) => {
-    // Handle "present" dates by using current time
+    // Always keep ongoing ("present") items at the top, tie-breaking by start date
     if (dateStr.includes("present")) {
-      // For dates like "2025-07-present", extract the start date
+      const presentBase = Number.MAX_SAFE_INTEGER / 2;
       if (dateStr.includes("-present")) {
         const startDate = dateStr.replace("-present", "");
         if (startDate.includes("-")) {
           const [year, month] = startDate.split("-");
-          return new Date(`${year}-${month}-01`).getTime();
+          return presentBase + new Date(`${year}-${month}-01`).getTime();
         }
       }
-      return new Date().getTime() + 1000;
+      return presentBase + Date.now();
     }
 
     if (dateStr.includes("/")) {
@@ -78,6 +78,7 @@ export function Projects({
             // links={post.metadata.links || []}
             content={post.content}
             tag={post.metadata.tag}
+            tech={post.metadata.tech}
             publishedAt={post.metadata.publishedAt}
           />
         ))}
