@@ -5,6 +5,7 @@ const routes = {
   "/": true,
   "/about": true,
   "/projects": true,
+  "/georgia-tech": true,
   "/clubs": true,
   "/hobbies": true,
 };

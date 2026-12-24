@@ -17,5 +17,6 @@ export {
   about,
   blog,
   work,
+  georgiaTech,
   gallery,
 } from "@/app/resources/content";

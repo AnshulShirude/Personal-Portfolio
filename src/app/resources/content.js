@@ -246,6 +246,13 @@ const work = {
   // All projects will be listed on the /home and /projects routes
 };
 
+const georgiaTech = {
+  path: "/georgia-tech",
+  label: "Georgia Tech",
+  title: `Georgia Tech – ${person.name}`,
+  description: `M.S. in Artificial Intelligence coursework and projects at Georgia Institute of Technology`,
+};
+
 const gallery = {
   path: "/hobbies",
   label: "Hobbies",
@@ -295,4 +302,4 @@ const gallery = {
   ],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { person, social, newsletter, home, about, blog, work, georgiaTech, gallery };

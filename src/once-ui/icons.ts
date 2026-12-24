@@ -34,6 +34,7 @@ import {
   PiGridFourDuotone,
   PiBookBookmarkDuotone,
   PiImageDuotone,
+  PiGraduationCapDuotone,
 } from "react-icons/pi";
 
 import { FaDiscord, FaGithub, FaLinkedin, FaX } from "react-icons/fa6";
@@ -57,6 +58,7 @@ export const iconLibrary: Record<string, IconType> = {
   person: PiUserCircleDuotone,
   grid: PiGridFourDuotone,
   book: PiBookBookmarkDuotone,
+  graduationCap: PiGraduationCapDuotone,
   close: HiMiniXMark,
   openLink: HiOutlineLink,
   calendar: HiCalendarDays,
