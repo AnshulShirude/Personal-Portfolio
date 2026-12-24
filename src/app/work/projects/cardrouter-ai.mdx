@@ -1,35 +1,52 @@
 ---
 title: "CardRouter AI"
-summary: "Full-stack AI recommendation engine that maps merchants to MCC categories and recommends the optimal credit card using LangChain, RAG over pgvector, and deterministic Python scoring"
+summary: "Full-stack AI recommendation engine separating unstructured fine-print reading (LangGraph + pgvector) from exact deterministic Python math (Decimal)"
 publishedAt: "2026-12-present"
 tag: "Artificial Intelligence"
-tech: ["Next.js", "FastAPI", "LangChain", "RAG", "PostgreSQL", "pgvector"]
+tech: ["Next.js", "FastAPI", "LangChain", "LangGraph", "RAG", "PostgreSQL", "pgvector"]
 preview:
   [
     "Maps merchants via manual search and GPS location to MCC categories across rotating categories, spend caps, and point valuations",
-    "LangChain agent combining RAG over pgvector with deterministic Python scoring tools and Pydantic structured JSON outputs",
+    "LangGraph agent combining RAG over pgvector with deterministic Python Decimal scoring and Pydantic v2 structured outputs",
+  ]
+links:
+  [
+    {
+      title: "Live App",
+      url: "https://card-router-ai-swart.vercel.app",
+    },
   ]
 ---
 
 ## About
 
-CardRouter AI is a full-stack AI recommendation engine (Dec 2026 – Present) that maps merchants via manual search and GPS location to MCC categories and recommends the optimal credit card across rotating categories, spend caps, and point valuations.
+CardRouter AI is a full-stack credit card recommendation engine that separates unstructured fine-print reading (LangGraph + `pgvector`) from exact deterministic Python math (`Decimal`). It maps merchants via manual search and GPS location to Merchant Category Codes (MCCs) and recommends the optimal card across rotating bonus categories, spend caps, and point valuations.
 
 ### Key Highlights
 
 - **Merchant-to-MCC Mapping & Card Optimization**
-  - Resolves merchants using both manual search and GPS location to determine accurate Merchant Category Codes (MCCs).
-  - Accounts for rotating bonus categories, quarterly/annual spend caps, and custom point valuations when ranking cards.
+  - Resolves merchants using manual search (`pg_trgm` fuzzy matching) and GPS location to determine accurate MCC categories.
+  - Accounts for rotating bonus categories, quarterly/annual spend caps, and custom point valuations across 6 currencies, 46 MCCs, 40 merchants, and 12 cards.
 
 - **Hybrid RAG + Deterministic Scoring Architecture**
-  - Engineered a LangChain agent combining RAG over unstructured credit card reward terms stored in `pgvector` with deterministic Python scoring tools.
-  - Enforces Pydantic structured JSON outputs to prevent LLM arithmetic hallucinations and ensure reliable, auditable recommendations.
+  - Engineered a LangGraph/LangChain agent combining semantic RAG over unstructured card reward terms (`gemini-embedding-001`, 768 dims in Neon `pgvector`) with deterministic Python `Decimal` scoring tools.
+  - Enforces Pydantic v2 structured JSON outputs to eliminate floating-point drift and LLM arithmetic hallucinations.
 
-### Tech Stack
+### Deployment & Stack
 
-- Next.js
-- FastAPI
-- LangChain
-- PostgreSQL
-- pgvector
-- Pydantic
+- **Frontend**: Next.js (App Router, TypeScript) on Vercel
+- **Backend API**: FastAPI (Python 3.12), SQLAlchemy 2.0 async ORM, Pydantic v2, Docker on Render
+- **Database / Vector Store**: Neon PostgreSQL 17 with `pgvector`, `pg_trgm`, and `pgcrypto`
+- **AI Layer**: LangGraph, `gemini-3.5-flash-lite` (fallback: `gemini-3.8-flash`), `gemini-embedding-001` (768 dims)
+
+### Challenges
+
+- **Response Latency Before Structuring Data**: Initial queries took significantly longer when the agent had to reason over raw, unstructured reward text on every turn. Moving currencies, MCC codes, merchants, and card rules into normalized relational schemas (with `pg_trgm` matching and strict Pydantic v2 contracts) cut down redundant LLM round-trips and made responses much faster.
+- **Preventing LLM Arithmetic Drift**: LLMs regularly hallucinate caps, multipliers, and point valuations. Isolating retrieval (`pgvector` RAG over card terms) from calculation (a deterministic Python engine using `Decimal` arithmetic) guaranteed exact, auditable reward math.
+- **Model Reliability & Evaluation**: Built a free-first fallback chain (`gemini-3.5-flash-lite` → `gemini-3.8-flash`) alongside golden MCC classification and RAG recall evaluations to catch retrieval regressions early.
+
+### Future Improvements
+
+- **Centralized Swift App**: Build a native iOS app in Swift to centralize transaction processing—handling credit card payments, real-time card usage recommendations, and spending/rewards analytics in one place. Revolutionalize the complete credit card payment process.
+
+> **Source Code:** The repository is currently private — code can be made available upon request via [email](mailto:apshirude28@gmail.com).
