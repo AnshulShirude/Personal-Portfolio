@@ -1,0 +1,35 @@
+.flowRow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.flowStep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.arrow {
+  color: var(--neutral-on-background-weak);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .flowRow {
+    flex-direction: column;
+  }
+
+  .flowStep {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+    align-self: center;
+  }
+}

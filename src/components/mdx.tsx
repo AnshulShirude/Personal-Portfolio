@@ -169,6 +169,9 @@ const components = {
   Icon: dynamic(() => import("@/once-ui/components").then(mod => mod.Icon)),
   SmartImage: dynamic(() => import("@/once-ui/components").then(mod => mod.SmartImage)),
   SmartLink: dynamic(() => import("@/once-ui/components").then(mod => mod.SmartLink)),
+  CardRouterDiagram: dynamic(() =>
+    import("@/components/work/CardRouterDiagram").then(mod => mod.CardRouterDiagram)
+  ),
 };
 
 type CustomMDXProps = MDXRemoteProps & {

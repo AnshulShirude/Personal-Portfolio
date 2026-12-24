@@ -32,6 +32,10 @@ CardRouter AI is a full-stack credit card recommendation engine that separates u
   - Engineered a LangGraph/LangChain agent combining semantic RAG over unstructured card reward terms (`gemini-embedding-001`, 768 dims in Neon `pgvector`) with deterministic Python `Decimal` scoring tools.
   - Enforces Pydantic v2 structured JSON outputs to eliminate floating-point drift and LLM arithmetic hallucinations.
 
+### Architecture & Data Flow
+
+<CardRouterDiagram />
+
 ### Deployment & Stack
 
 - **Frontend**: Next.js (App Router, TypeScript) on Vercel
